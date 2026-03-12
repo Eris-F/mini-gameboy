@@ -43,3 +43,19 @@ export { createRenderer } from './Renderer.ts';
 export type { Renderer, RendererOptions } from './Renderer.ts';
 export { createEngine } from './Engine.ts';
 export type { Engine } from './Engine.ts';
+
+// Audio
+export {
+  createSoundEngine,
+  playBootChime,
+  BOOT_CHIME_DURATION,
+  BANTHA_BAKER_PALETTE,
+} from './audio/index.ts';
+export type {
+  SoundEngine,
+  Note,
+  SoundDef,
+  GameSoundPalette,
+  SequenceHandle,
+  DrumType,
+} from './audio/index.ts';

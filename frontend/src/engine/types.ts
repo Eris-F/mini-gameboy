@@ -44,6 +44,7 @@ export interface Game {
   reset(): void;
   getState(): GameState;
   destroy(): void;
+  setSoundEngine?(engine: import('./audio/types.ts').SoundEngine): void;
 }
 
 // ── Collision ──
