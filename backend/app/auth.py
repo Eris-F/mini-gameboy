@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -14,7 +14,7 @@ def create_token(player_id: str, display_name: str, is_admin: bool = False) -> s
         "sub": player_id,
         "name": display_name,
         "admin": is_admin,
-        "exp": datetime.now(timezone.utc) + timedelta(days=settings.jwt_expire_days),
+        "exp": datetime.now(UTC) + timedelta(days=settings.jwt_expire_days),
     }
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
 
@@ -32,7 +32,15 @@ def decode_token(token: str) -> dict:
 async def get_current_player(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
 ) -> dict:
-    return decode_token(credentials.credentials)
+    payload = decode_token(credentials.credentials)
+    try:
+        payload["player_id"] = int(payload["sub"])
+    except (KeyError, ValueError, TypeError) as e:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid token claims",
+        ) from e
+    return payload
 
 
 async def require_admin(player: dict = Depends(get_current_player)) -> dict:
