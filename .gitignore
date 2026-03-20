@@ -36,3 +36,9 @@ htmlcov/
 
 # Misc
 *.log
+
+# Blender backup files
+*.blend1
+
+# MCP local config
+.mcp.json
